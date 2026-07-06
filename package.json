@@ -1,0 +1,49 @@
+{
+  "name": "@uns-kit/node-red-contrib-uns",
+  "version": "0.1.0",
+  "description": "Node-RED interface for UNS connectivity with UNS DataHub based on uns-kit.",
+  "main": "nodes/uns-config.js",
+  "files": [
+    "lib/",
+    "nodes/",
+    "README.md",
+    "LICENSE*"
+  ],
+  "keywords": [
+    "node-red",
+    "uns",
+    "mqtt",
+    "iot",
+    "unified namespace",
+    "sparkplug"
+  ],
+  "author": {
+    "name": "Kristjan Cuznar",
+    "email": "kristjancuznar0@gmail.com"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "node-red": {
+    "nodes": {
+      "uns-config": "nodes/uns-config.js",
+      "uns-mqtt-connection": "nodes/uns-mqtt-connection.js",
+      "uns-in": "nodes/uns-in.js",
+      "uns-out": "nodes/uns-out.js"
+    }
+  },
+  "scripts": {
+    "check": "node -e \"require('./nodes/uns-config'); require('./nodes/uns-mqtt-connection'); require('./nodes/uns-in'); require('./nodes/uns-out'); console.log('ok')\""
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bugs": {
+    "email": "kristjancuznar0@gmail.com"
+  },
+  "dependencies": {
+    "@uns-kit/core": "^2.0.69"
+  }
+}

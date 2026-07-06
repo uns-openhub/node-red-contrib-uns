@@ -1,0 +1,71 @@
+<script type="text/javascript">
+  RED.nodes.registerType("uns-in", {
+    category: "network",
+    color: "#c7e9c0",
+    defaults: {
+      name: { value: "" },
+      unsConfig: { value: "", type: "uns-config", required: true },
+      mqttConnection: { value: "", type: "uns-mqtt-connection" },
+      instanceName: { value: "" },
+      inputTopics: { value: "raw/#" }
+    },
+    inputs: 0,
+    outputs: 1,
+    icon: "bridge.svg",
+    label: function () {
+      return this.name || "uns-in";
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="uns-in">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-unsConfig"><i class="fa fa-cog"></i> UNS config</label>
+    <input type="text" id="node-input-unsConfig">
+  </div>
+  <div class="form-row">
+    <label for="node-input-mqttConnection"><i class="fa fa-plug"></i> MQTT connection</label>
+    <input type="text" id="node-input-mqttConnection">
+  </div>
+  <div class="form-row">
+    <label for="node-input-instanceName"><i class="fa fa-tag"></i> Proxy name</label>
+    <input type="text" id="node-input-instanceName" placeholder="defaults to shared connection id">
+  </div>
+  <div class="form-row">
+    <label for="node-input-inputTopics"><i class="fa fa-filter"></i> Input topics</label>
+    <textarea id="node-input-inputTopics" rows="3" placeholder="raw/#"></textarea>
+  </div>
+</script>
+
+<script type="text/html" data-help-name="uns-in">
+  <p>Receives events from a per-node UNS input proxy and emits them into the flow.</p>
+  <p><code>MQTT connection</code> is optional here. Leave it empty to inherit the default <code>MQTT connection</code> from <code>uns-config</code>.</p>
+  <p><code>msg.payload</code> contains the UNS message body, typically <code>{ data: ... }</code> or <code>{ table: ... }</code>. When the broker payload is a full UNS packet, this node emits only <code>packet.message</code>.</p>
+  <p><code>msg.unsPacket</code> contains the original packet and <code>msg.unsEvent</code> contains the original event from <code>@uns-kit/core</code>.</p>
+  <p>Typical emitted shapes:</p>
+  <pre>{
+  "payload": {
+    "data": {
+      "dataGroup": "sensor",
+      "time": "2026-07-06T08:45:34.907Z",
+      "value": 40.07,
+      "uom": "A"
+    }
+  }
+}</pre>
+  <pre>{
+  "payload": {
+    "table": {
+      "dataGroup": "sensor_table",
+      "time": "2026-07-06T08:45:34.907Z",
+      "columns": [
+        { "name": "current", "type": "double", "value": 40.07, "uom": "A" }
+      ]
+    }
+  }
+}</pre>
+</script>

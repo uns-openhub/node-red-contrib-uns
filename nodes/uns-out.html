@@ -1,0 +1,154 @@
+<script type="text/javascript">
+  RED.nodes.registerType("uns-out", {
+    category: "network",
+    color: "#fdd0a2",
+    defaults: {
+      name: { value: "" },
+      unsConfig: { value: "", type: "uns-config", required: true },
+      mqttConnection: { value: "", type: "uns-mqtt-connection" },
+      instanceName: { value: "" },
+      topic: { value: "" },
+      asset: { value: "" },
+      assetDescription: { value: "" },
+      objectType: { value: "" },
+      objectId: { value: "main" },
+      virtualGroup: { value: "" },
+      attribute: { value: "" }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "bridge.svg",
+    align: "right",
+    label: function () {
+      return this.name || "uns-out";
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="uns-out">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-unsConfig"><i class="fa fa-cog"></i> UNS config</label>
+    <input type="text" id="node-input-unsConfig">
+  </div>
+  <div class="form-row">
+    <label for="node-input-mqttConnection"><i class="fa fa-plug"></i> MQTT connection</label>
+    <input type="text" id="node-input-mqttConnection">
+  </div>
+  <div class="form-row">
+    <label for="node-input-instanceName"><i class="fa fa-tag"></i> Proxy name</label>
+    <input type="text" id="node-input-instanceName" placeholder="defaults to shared connection id">
+  </div>
+  <div class="form-row">
+    <label for="node-input-topic"><i class="fa fa-sitemap"></i> Topic</label>
+    <input type="text" id="node-input-topic" placeholder="enterprise/site/area/line/">
+  </div>
+  <div class="form-row">
+    <label for="node-input-asset"><i class="fa fa-cube"></i> Asset</label>
+    <input type="text" id="node-input-asset">
+  </div>
+  <div class="form-row">
+    <label for="node-input-assetDescription"><i class="fa fa-align-left"></i> Asset description</label>
+    <input type="text" id="node-input-assetDescription">
+  </div>
+  <div class="form-row">
+    <label for="node-input-objectType"><i class="fa fa-clone"></i> Object type</label>
+    <input type="text" id="node-input-objectType">
+  </div>
+  <div class="form-row">
+    <label for="node-input-objectId"><i class="fa fa-id-badge"></i> Object ID</label>
+    <input type="text" id="node-input-objectId">
+  </div>
+  <div class="form-row">
+    <label for="node-input-virtualGroup"><i class="fa fa-object-group"></i> Virtual group</label>
+    <input type="text" id="node-input-virtualGroup">
+  </div>
+  <div class="form-row">
+    <label for="node-input-attribute"><i class="fa fa-bolt"></i> Attribute</label>
+    <input type="text" id="node-input-attribute">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="uns-out">
+  <p>Publishes one UNS attribute per incoming message using the shared UNS output proxy.</p>
+  <p><code>MQTT connection</code> is optional here. Leave it empty to inherit the default <code>MQTT connection</code> from <code>uns-config</code>.</p>
+  <p>The node reads the publish body from <code>msg.payload</code>.</p>
+  <p>You can define the UNS identity in the node UI and override individual fields at runtime with <code>msg.uns</code>.</p>
+  <p>Supported override fields are <code>msg.uns.topic</code>, <code>msg.uns.asset</code>, <code>msg.uns.assetDescription</code>, <code>msg.uns.objectType</code>, <code>msg.uns.objectId</code>, <code>msg.uns.virtualGroup</code>, and <code>msg.uns.attribute</code>.</p>
+  <p><code>msg.payload</code> can be one of three forms: a single <code>{ data }</code> or <code>{ table }</code> object, an array of attribute entries, or an object with <code>attributes: []</code>. If <code>time</code> is missing, the node fills it with the current ISO timestamp. Packet-level fields such as <code>version</code>, <code>sequenceId</code>, and <code>interval</code> are not accepted because <code>@uns-kit/core</code> generates them automatically.</p>
+  <p>On success, the node forwards the actual MQTT packet body downstream in <code>msg.payload</code>. For multi-attribute publish, it emits one Node-RED message per attribute.</p>
+  <p>Example with <code>data</code>:</p>
+  <pre>{
+  "uns": {
+    "topic": "enterprise/site/area/line/",
+    "asset": "asset",
+    "objectType": "sensor",
+    "objectId": "main",
+    "attribute": "temp",
+    "virtualGroup": "data"
+  },
+  "payload": {
+    "data": {
+      "dataGroup": "sensor",
+      "time": "2026-07-06T08:45:34.907Z",
+      "value": 40.07,
+      "uom": "A"
+    }
+  }
+}</pre>
+  <p>Example with <code>table</code>:</p>
+  <pre>{
+  "uns": {
+    "topic": "enterprise/site/area/line/",
+    "asset": "asset",
+    "objectType": "sensor",
+    "objectId": "main",
+    "attribute": "measurements",
+    "virtualGroup": "data"
+  },
+  "payload": {
+    "table": {
+      "dataGroup": "sensor_table",
+      "time": "2026-07-06T08:45:34.907Z",
+      "columns": [
+        { "name": "current", "type": "double", "value": 40.07, "uom": "A" }
+      ]
+    }
+  }
+}</pre>
+  <p>Example with multiple attributes:</p>
+  <pre>{
+  "uns": {
+    "topic": "enterprise/site/area/line/",
+    "asset": "asset",
+    "objectType": "energy-resource",
+    "objectId": "main",
+    "virtualGroup": "data"
+  },
+  "payload": {
+    "attributes": [
+      {
+        "attribute": "current",
+        "data": {
+          "dataGroup": "sensor",
+          "time": "2026-07-06T08:45:34.907Z",
+          "value": 12.3,
+          "uom": "A"
+        }
+      },
+      {
+        "attribute": "voltage",
+        "data": {
+          "dataGroup": "sensor",
+          "time": "2026-07-06T08:45:34.907Z",
+          "value": 230.1,
+          "uom": "V"
+        }
+      }
+    ]
+  }
+}</pre>
+</script>
