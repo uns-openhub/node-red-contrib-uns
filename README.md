@@ -264,7 +264,17 @@ npm publish --access public
 Publish a new version:
 
 ```bash
-npm version patch
+npm run patch
+npm publish
+```
+
+Other version bumps:
+
+```bash
+npm run minor
+npm publish
+
+npm run major
 npm publish
 ```
 

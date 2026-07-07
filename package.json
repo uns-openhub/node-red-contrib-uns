@@ -1,9 +1,10 @@
 {
   "name": "@uns-kit/node-red-contrib-uns",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Node-RED interface for UNS connectivity with UNS DataHub based on uns-kit.",
   "main": "nodes/uns-config.js",
   "files": [
+    "examples/",
     "lib/",
     "nodes/",
     "README.md",
@@ -27,6 +28,7 @@
     "node": ">=20"
   },
   "node-red": {
+    "version": ">=2.0.0",
     "nodes": {
       "uns-config": "nodes/uns-config.js",
       "uns-mqtt-connection": "nodes/uns-mqtt-connection.js",
@@ -35,12 +37,21 @@
     }
   },
   "scripts": {
-    "check": "node -e \"require('./nodes/uns-config'); require('./nodes/uns-mqtt-connection'); require('./nodes/uns-in'); require('./nodes/uns-out'); console.log('ok')\""
+    "check": "node -e \"require('./nodes/uns-config'); require('./nodes/uns-mqtt-connection'); require('./nodes/uns-in'); require('./nodes/uns-out'); console.log('ok')\"",
+    "patch": "npm version patch --no-git-tag-version",
+    "minor": "npm version minor --no-git-tag-version",
+    "major": "npm version major --no-git-tag-version"
   },
   "publishConfig": {
     "access": "public"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uns-datahub/node-red-contrib-uns.git"
+  },
+  "homepage": "https://github.com/uns-datahub/node-red-contrib-uns",
   "bugs": {
+    "url": "https://github.com/uns-datahub/node-red-contrib-uns/issues",
     "email": "kristjancuznar0@gmail.com"
   },
   "dependencies": {

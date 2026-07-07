@@ -1,0 +1,125 @@
+[
+    {
+        "id": "c1d2e3f405162738",
+        "type": "inject",
+        "z": "f1a2b3c4d5e6f701",
+        "name": "Publish sample",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"data\":{\"dataGroup\":\"sensor\",\"value\":40.07,\"uom\":\"A\"},\"attribute\":\"temp\"}",
+        "payloadType": "json",
+        "x": 170,
+        "y": 120,
+        "wires": [
+            [
+                "d1e2f30415263748"
+            ]
+        ]
+    },
+    {
+        "id": "d1e2f30415263748",
+        "type": "uns-out",
+        "z": "f1a2b3c4d5e6f701",
+        "name": "UNS Publish",
+        "unsConfig": "b1c2d3e4f5061728",
+        "mqttConnection": "a1b2c3d4e5f60718",
+        "instanceName": "",
+        "topic": "enterprise/site/area/line/",
+        "asset": "asset",
+        "assetDescription": "",
+        "objectType": "sensor",
+        "objectId": "main",
+        "virtualGroup": "data",
+        "attribute": "temp",
+        "x": 430,
+        "y": 120,
+        "wires": [
+            [
+                "e1f2031425364758"
+            ]
+        ]
+    },
+    {
+        "id": "e1f2031425364758",
+        "type": "debug",
+        "z": "f1a2b3c4d5e6f701",
+        "name": "UNS Publish Result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 700,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "f102132435465768",
+        "type": "uns-in",
+        "z": "f1a2b3c4d5e6f701",
+        "name": "UNS Subscribe",
+        "unsConfig": "b1c2d3e4f5061728",
+        "mqttConnection": "a1b2c3d4e5f60718",
+        "instanceName": "",
+        "inputTopics": "enterprise/site/area/line/#",
+        "x": 180,
+        "y": 220,
+        "wires": [
+            [
+                "0123456789abcdef"
+            ]
+        ]
+    },
+    {
+        "id": "0123456789abcdef",
+        "type": "debug",
+        "z": "f1a2b3c4d5e6f701",
+        "name": "UNS Subscribe Result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 460,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "b1c2d3e4f5061728",
+        "type": "uns-config",
+        "name": "Example UNS",
+        "processName": "node-red-uns-example",
+        "infraConnection": "a1b2c3d4e5f60718",
+        "instanceMode": "force",
+        "handover": false
+    },
+    {
+        "id": "a1b2c3d4e5f60718",
+        "type": "uns-mqtt-connection",
+        "name": "Example MQTT",
+        "host": "mqtt.example.local",
+        "mqttSSL": false,
+        "rejectUnauthorized": false,
+        "clientId": "",
+        "port": "",
+        "protocol": "",
+        "keepalive": "60",
+        "clean": "true",
+        "connectTimeout": "30000",
+        "reconnectPeriod": "1000",
+        "reconnectOnConnackError": "",
+        "resubscribe": "",
+        "queueQoSZero": "",
+        "servername": ""
+    }
+]
