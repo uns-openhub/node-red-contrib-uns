@@ -47,11 +47,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/uns-datahub/node-red-contrib-uns.git"
+    "url": "https://github.com/uns-openhub/node-red-contrib-uns.git"
   },
-  "homepage": "https://github.com/uns-datahub/node-red-contrib-uns",
+  "homepage": "https://github.com/uns-openhub/node-red-contrib-uns",
   "bugs": {
-    "url": "https://github.com/uns-datahub/node-red-contrib-uns/issues",
+    "url": "https://github.com/uns-openhub/node-red-contrib-uns/issues",
     "email": "kristjancuznar0@gmail.com"
   },
   "dependencies": {
