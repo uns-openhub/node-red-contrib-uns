@@ -1,7 +1,7 @@
 {
   "name": "@uns-kit/node-red-contrib-uns",
-  "version": "0.1.2",
-  "description": "Node-RED interface for UNS connectivity with UNS DataHub based on uns-kit.",
+  "version": "0.1.3",
+  "description": "Node-RED interface for UNS connectivity with UNS OpenHub based on uns-kit.",
   "main": "nodes/uns-config.js",
   "files": [
     "examples/",
@@ -47,11 +47,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/uns-datahub/node-red-contrib-uns.git"
+    "url": "https://github.com/uns-openhub/node-red-contrib-uns.git"
   },
-  "homepage": "https://github.com/uns-datahub/node-red-contrib-uns",
+  "homepage": "https://github.com/uns-openhub/node-red-contrib-uns",
   "bugs": {
-    "url": "https://github.com/uns-datahub/node-red-contrib-uns/issues",
+    "url": "https://github.com/uns-openhub/node-red-contrib-uns/issues",
     "email": "kristjancuznar0@gmail.com"
   },
   "dependencies": {
