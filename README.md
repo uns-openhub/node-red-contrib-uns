@@ -1,6 +1,6 @@
 # @uns-kit/node-red-contrib-uns
 
-Node-RED interface for UNS connectivity with UNS DataHub based on `uns-kit`.
+Node-RED interface for UNS connectivity with UNS OpenHub based on `uns-kit`.
 
 It provides a standalone UNS runtime inside Node-RED for subscribing to and publishing UNS messages.
 
